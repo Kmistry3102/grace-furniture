@@ -1,0 +1,39 @@
+# Every branch pushed to GitHub (except the two long-lived ones) gets a pull request
+# into `production`, unless one is already open. See "Branching workflow" in README.md.
+#
+# One-time setting: GitHub > Settings > Actions > General > Workflow permissions >
+# tick "Allow GitHub Actions to create and approve pull requests".
+name: Open PR to production
+
+on:
+  push:
+    branches-ignore:
+      - production
+      - development
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pr:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a pull request into production if none is open
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          open=$(gh pr list --repo "$REPO" --head "$BRANCH" --base production --state open --json number --jq 'length')
+          if [ "$open" != "0" ]; then
+            echo "A pull request from $BRANCH into production is already open."
+            exit 0
+          fi
+          title=$(printf '%s\n' "$HEAD_MESSAGE" | head -n 1)
+          [ -n "$title" ] || title="$BRANCH"
+          gh pr create --repo "$REPO" --head "$BRANCH" --base production \
+            --title "$title" \
+            --body "Opened automatically for \`$BRANCH\`. Review the changes, test them on \`development\` if needed, then merge into \`production\`."
