@@ -29,10 +29,10 @@ export interface LogoPalette {
 }
 
 /**
- * Shading for the walnut panel in the emblem: Walnut Brown, a highlight (80% Walnut + 20% Ivory)
- * and grain lines (60% Walnut + 40% black). Precomputed because SVG files cannot use color-mix().
+ * The logo uses exactly two colours: Forest Green and Walnut Brown.
+ * The walnut panel is solid Walnut with its grain lines drawn in Forest Green.
  */
-const WOOD = { wood: PALETTE.walnut, woodLight: "#87705F", grain: "#402F23" };
+const WOOD = { wood: PALETTE.walnut, woodLight: PALETTE.walnut, grain: PALETTE.forest };
 
 /** Hex logo colours, for static files and image routes where CSS variables do not resolve. */
 export const LOGO_HEX: Record<"primary" | "reverse", LogoPalette> = {
