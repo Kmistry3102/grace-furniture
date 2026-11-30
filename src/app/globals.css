@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  "Forest Heritage", the Grace Furniture palette: earthy, elegant, modern, timeless.
+  These five colours are the only brand colours. Every other shade below is mixed
+  from them with color-mix(), so changing one value here updates the whole site.
+  TypeScript copies (for image routes and logo files) live in src/config/palette.ts.
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  Light: Ivory ground, deep Walnut text, Forest accents, Sage highlights.
+  Dark:  deep Forest ground, Ivory text, Sand accents, Sage muted text.
+*/
+:root {
+  --forest: #2e4a3b; /* Forest Green */
+  --walnut: #6b4f3a; /* Walnut Brown */
+  --sand: #dcc9a6; /* Sand Beige */
+  --ivory: #f8f6f1; /* Ivory Cream */
+  --sage: #a7b087; /* Sage Green */
+
+  /* Shades mixed from the palette */
+  --forest-deep: color-mix(in oklab, var(--forest) 70%, black);
+  --walnut-deep: color-mix(in oklab, var(--walnut) 60%, black);
+
+  --background: var(--ivory);
+  --foreground: var(--walnut-deep);
+  --surface: color-mix(in oklab, var(--ivory) 80%, var(--sand));
+  --muted: var(--walnut);
+  --line: color-mix(in oklab, var(--sand) 55%, var(--ivory));
+  --accent: var(--forest);
+  --accent-foreground: var(--ivory);
+  --highlight: var(--sage);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--forest-deep);
+    --foreground: var(--ivory);
+    --surface: var(--forest);
+    --muted: var(--sage);
+    --line: color-mix(in oklab, var(--forest) 70%, var(--sage));
+    --accent: var(--sand);
+    --accent-foreground: var(--walnut-deep);
+    --highlight: var(--sage);
   }
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-walnut: var(--walnut);
+  --color-walnut-deep: var(--walnut-deep);
+  --color-sand: var(--sand);
+  --color-ivory: var(--ivory);
+  --color-sage: var(--sage);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+
+  --font-display: var(--font-cinzel), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-jost: var(--font-jost), "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.55;
+  color-scheme: light dark;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-cinzel), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
 }

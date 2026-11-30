@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grace Furniture">
+  <title>Grace Furniture</title>
+  <rect width="64" height="64" rx="12" fill="#F8F6F1"/>
+  <g transform="translate(3.5 3.5) scale(0.6) translate(-5 -5)">
+  <path fill="#6B4F3A" d="M46.5 20.1A33 33 0 0 0 46.5 83.9A10 32 0 0 1 46.5 20.1Z"/>
+  <path fill="#87705F" d="M46.5 20.1A16 32 0 0 0 46.5 83.9A10 32 0 0 1 46.5 20.1Z"/>
+  <path fill="none" stroke="#402F23" stroke-opacity="0.5" stroke-width="0.7" d="M46.5 20.1A13 32 0 0 0 46.5 83.9M46.5 20.1A19 32 0 0 0 46.5 83.9M46.5 20.1A23 32 0 0 0 46.5 83.9"/>
+  <path fill="#2E4A3B" d="M72.9 19.2A40 40 0 1 0 68.78 87.32L70.49 81.14A33 33 0 1 1 73.9 25Z"/>
+  <path fill="#2E4A3B" d="M60 54H87V60H60ZM58 51.5H61V62.5H58ZM76 55H87V67.2A40 40 0 0 1 68.78 87.32L70.49 81.14C74 78 76 73 76 65Z"/>
+  </g>
+</svg>
