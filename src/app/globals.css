@@ -74,8 +74,9 @@ h3 {
   text-wrap: balance;
 }
 
-/* Brand intro (once per session): the brand film plays, a room furnishes itself,
-   then the camera flies into the framed logo and arrives at the site. Skipping lifts the sheet away instead.
+/* Brand intro (once per session): the brand film plays and ends on the page's own
+   ivory, while its logo flies
+   to the header and the page arrives. Skipping lifts the sheet away instead.
    IntroVideo.tsx adds the state classes; the delayed lift is a safety net if scripts fail. */
 .splash {
   position: fixed;
@@ -85,7 +86,7 @@ h3 {
   place-items: center;
   overflow: hidden;
   background: var(--forest-deep);
-  animation: splash-lift 1.2s cubic-bezier(0.76, 0, 0.24, 1) 16s forwards;
+  animation: splash-lift 1.2s cubic-bezier(0.76, 0, 0.24, 1) 20s forwards;
 }
 .splash-lifting {
   animation-name: splash-lift-now;
@@ -94,7 +95,7 @@ h3 {
 .no-intro .splash {
   display: none;
 }
-/* A wide and an upright cut, both with the g in the middle, so covering works on any screen. */
+/* A wide and an upright cut, both centred, so covering works on any screen. */
 .splash-video {
   position: absolute;
   inset: 0;
@@ -136,212 +137,97 @@ h3 {
   height: 1.25rem;
 }
 
-/* Furniture scene, 5.8s: parts arrive (0-2.7s), lamp on (2.6s), fly into the frame
-   (4-5.4s), dissolve into the page (5.3-5.8s). Drawn in IntroRoom.tsx. */
-.splash-opening {
-  animation: splash-dissolve 0.5s ease 5.3s forwards;
-}
-.splash-opening .splash-controls {
-  animation: room-fade-out 0.3s ease 4s forwards;
-}
-.splash-room {
+/* The g breathes while the film loads; the delay hides it when loading is instant. */
+.splash-loading {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--forest);
-  animation: room-fade-in 0.5s ease backwards;
+  width: min(9rem, 30vw);
+  animation:
+    splash-appear 0.4s ease 0.3s backwards,
+    loading-pulse 1.4s ease-in-out 0.7s infinite;
 }
-/* Wide screens see the whole room; phones see the middle, with the sofa edge to edge. */
-.room-scene {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(195vw, 178vh);
-  max-width: none;
-  aspect-ratio: 16 / 9;
+@keyframes splash-appear {
+  from {
+    opacity: 0;
+  }
+}
+/* The film is running, so its own stall timer takes over from the safety lift. */
+.splash-playing {
+  animation: none;
+}
+/* The film has half a second left; once it is plain ivory, let the page through. */
+.splash-landing {
+  pointer-events: none;
+  animation: splash-dissolve 0.4s ease 0.5s forwards;
+}
+.splash-landing .splash-controls {
+  display: none;
+}
+/* Logo pieces on their way to the header, and the page content arriving after them.
+   IntroLanding.tsx sets .intro-landing on <html> for the length of the move. */
+.intro-pieces {
+  position: fixed;
+  z-index: 101;
   overflow: visible;
-  translate: -50% -50%;
-  transform-origin: 50% 33.333%; /* centre of the picture frame */
-  animation: room-camera 5.4s forwards;
+  pointer-events: none;
 }
-.room-move,
-.room-grow,
-.room-spread {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: room-move 0.75s cubic-bezier(0.22, 1.25, 0.36, 1) backwards;
+.intro-landing [data-intro-logo] {
+  visibility: hidden;
 }
-.room-grow {
-  transform-origin: bottom;
-  animation-name: room-grow;
+.intro-landing .landing-nav {
+  animation: landing-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.3s backwards;
 }
-.room-spread {
-  animation-name: room-spread;
+.intro-landing .landing-nav:nth-child(2) {
+  animation-delay: 1.37s;
 }
-.room-frame {
-  transform-origin: 800px 60px;
-  animation: room-hang 1.5s ease-out 2.1s backwards;
+.intro-landing .landing-nav:nth-child(3) {
+  animation-delay: 1.44s;
 }
-.room-logo {
-  animation: room-fade-out 0.45s ease 4.75s forwards;
+.intro-landing .landing-nav:nth-child(4) {
+  animation-delay: 1.51s;
 }
-.room-dusk {
-  opacity: 0.12;
-  /* The second animation clears the tint so the canvas matches the page exactly. */
-  animation:
-    room-dusk 0.6s linear 2.6s backwards,
-    room-fade-out 0.6s ease 4.6s forwards;
+.intro-landing .landing-nav:nth-child(5) {
+  animation-delay: 1.58s;
 }
-.room-lamp {
-  animation:
-    room-lamp 0.6s linear 2.6s backwards,
-    room-fade-out 0.6s ease 4.6s forwards;
+.intro-landing .landing-text {
+  animation: landing-unveil 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 1.45s backwards;
 }
-.splash-room {
-  --deep-black: color-mix(in oklab, var(--walnut-deep) 45%, black);
-  --wood-light: color-mix(in oklab, var(--walnut) 78%, var(--sand));
-  & .f-forest {
-    fill: var(--forest);
-  }
-  & .f-forest-deep {
-    fill: var(--forest-deep);
-  }
-  & .f-forest-light {
-    fill: color-mix(in oklab, var(--forest) 78%, var(--sage));
-  }
-  & .f-walnut {
-    fill: var(--walnut);
-  }
-  & .f-walnut-deep {
-    fill: var(--walnut-deep);
-  }
-  & .f-wood {
-    fill: color-mix(in oklab, var(--walnut) 92%, var(--sand));
-  }
-  & .f-wood-light {
-    fill: var(--wood-light);
-  }
-  & .f-wood-top {
-    fill: color-mix(in oklab, var(--walnut) 55%, var(--sand));
-  }
-  & .f-sand {
-    fill: var(--sand);
-  }
-  & .f-sofa-back {
-    fill: color-mix(in oklab, var(--sand) 86%, var(--walnut));
-  }
-  & .f-ivory {
-    fill: var(--ivory);
-  }
-  & .f-sage {
-    fill: var(--sage);
-  }
-  & .f-leaf {
-    fill: color-mix(in oklab, var(--sage) 65%, var(--forest));
-  }
-  & .f-black {
-    fill: var(--deep-black);
-  }
-  & .k-ivory {
-    stroke: var(--ivory);
-  }
-  & .k-sage {
-    stroke: var(--sage);
-  }
-  & .k-walnut {
-    stroke: var(--walnut);
-  }
-  & .s-sand {
-    stop-color: var(--sand);
-  }
-  & .s-black {
-    stop-color: var(--deep-black);
-  }
+/* Slides open from the middle, like a drawer front */
+.intro-landing .landing-button {
+  animation: landing-open 0.7s cubic-bezier(0.65, 0, 0.2, 1) 1.7s backwards;
 }
-@keyframes room-move {
+/* The kitchen is uncovered from the left, like a panel sliding aside */
+.intro-landing .landing-picture {
+  animation: landing-slide 0.9s cubic-bezier(0.65, 0, 0.2, 1) 1.3s backwards;
+}
+@keyframes landing-slide {
   from {
-    opacity: 0;
-    transform: translate(var(--x), var(--y)) rotate(var(--tilt));
+    clip-path: inset(0 100% 0 0);
   }
-  35% {
-    opacity: 1;
-  }
-}
-@keyframes room-grow {
-  from {
-    opacity: 0;
-    transform: scaleY(0);
-  }
-}
-@keyframes room-spread {
-  from {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-}
-@keyframes room-hang {
-  0% {
-    opacity: 0;
-    transform: translateY(-500px) rotate(0);
-  }
-  30% {
-    opacity: 1;
-    transform: rotate(7deg);
-  }
-  52% {
-    transform: rotate(-4.5deg);
-  }
-  72% {
-    transform: rotate(2deg);
-  }
-  88% {
-    transform: rotate(-0.8deg);
-  }
-}
-@keyframes room-lamp {
-  0%,
-  28%,
-  44% {
-    opacity: 0;
-  }
-  16%,
-  34% {
-    opacity: 0.7;
-  }
-}
-@keyframes room-dusk {
-  0%,
-  28%,
-  44% {
-    opacity: 0.55;
-  }
-  16%,
-  34% {
-    opacity: 0.3;
-  }
-}
-@keyframes room-camera {
-  0% {
-    scale: 1;
-    animation-timing-function: ease-out;
-  }
-  74% {
-    scale: 1.06;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.75, 0.6);
-  }
-  100% {
-    scale: 12;
-  }
-}
-@keyframes room-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes room-fade-out {
   to {
+    clip-path: inset(0);
+  }
+}
+@keyframes landing-rise {
+  from {
     opacity: 0;
-    visibility: hidden;
+    transform: translateY(-0.6rem);
+  }
+}
+@keyframes landing-unveil {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(1.4rem);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes landing-open {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @keyframes splash-dissolve {
@@ -384,6 +270,7 @@ h3 {
     animation: splash-fade-out 0.4s ease 0.8s forwards;
   }
   .splash-video,
+  .splash-loading,
   .splash-controls {
     display: none;
   }
