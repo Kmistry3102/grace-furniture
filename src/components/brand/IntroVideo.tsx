@@ -95,7 +95,10 @@ export function IntroVideo() {
         // Any other failure is handled by the stall timer.
         if (error.name !== "NotAllowedError") return;
         el.muted = true;
-        el.play().catch(() => {});
+        // Refused even without sound, as in the iPhone's Low Power Mode: open the site.
+        el.play().catch((error: DOMException) => {
+          if (error.name === "NotAllowedError") setPhase("lifted");
+        });
       });
     };
     // Browsers hold back media in background tabs, so begin once the page is in view,
@@ -170,13 +173,13 @@ export function IntroVideo() {
           onEnded={land}
         >
           <source
-            src="/video/grace-kitchen-tall.mp4"
+            src="/video/grace-intro-phone.mp4"
             type="video/mp4"
             media="(max-aspect-ratio: 1/1)"
           />
           <source src="/video/grace-kitchen-wide.mp4" type="video/mp4" />
         </video>
-        {phase === "loading" && (
+        {(phase === "loading" || phase === "film") && (
           <Mark tone="reverse" className="splash-loading" aria-hidden="true" />
         )}
         <Logo tone="reverse" className="splash-still" aria-hidden="true" />

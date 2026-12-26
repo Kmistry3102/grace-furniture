@@ -37,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       suppressHydrationWarning
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

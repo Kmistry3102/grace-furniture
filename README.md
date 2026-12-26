@@ -28,26 +28,21 @@ Open http://localhost:3000.
 
 ```
 src/
-  app/                  App Router (routes, layouts, API)
-    (marketing)/        about, contact
-    (shop)/             products, categories, cart
-    api/                Route handlers
+  app/                  App Router (page, layout, icons, share image)
+    page.tsx            The whole site: one page, one section per menu item
   components/
-    ui/                 Primitive, reusable UI (Button, Container)
+    ui/                 Shared layout pieces (Button, Container)
     layout/             Header, Footer
-    sections/           Page sections (Hero)
+    sections/           Page sections (Hero, Products, About, ...)
     products/           Product-specific components
-  config/               Site config, env access
+  config/               Site details, contact details, palette
   constants/            Routes, navigation
   data/                 Static placeholder data
-  hooks/                Client hooks
-  lib/                  Utilities (cn, formatters)
+  lib/                  Utilities (cn)
   services/             Data access layer (swap for API/DB later)
-  store/                Global client state (Zustand/Context)
-  styles/               Extra CSS beyond globals.css
   types/                Shared TypeScript types
 public/
-  images/, icons/, fonts/
+  images/, video/, logo/
 ```
 
 Import alias: `@/*` maps to `src/*`.

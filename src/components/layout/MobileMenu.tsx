@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { MAIN_NAV } from "@/constants";
 import { cn } from "@/lib/utils";
@@ -46,13 +45,13 @@ export function MobileMenu() {
         <ul>
           {MAIN_NAV.map((item) => (
             <li key={item.href} className="border-line border-t first:border-t-0">
-              <Link
+              <a
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="hover:text-accent flex min-h-13 items-center text-lg"
               >
                 {item.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

@@ -1,17 +1,19 @@
-import Link from "next/link";
+import Image from "next/image";
 import type { Product } from "@/types";
-import { ROUTES } from "@/constants";
-import { formatPrice } from "@/lib/format";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link
-      href={ROUTES.product(product.slug)}
-      className="group border-line bg-surface hover:border-sage block border p-4 transition-colors"
-    >
-      <div className="bg-sand aspect-square w-full" />
-      <h3 className="group-hover:text-accent mt-4 font-serif text-xl">{product.name}</h3>
-      <p className="text-muted text-sm">{formatPrice(product.price, product.currency)}</p>
-    </Link>
+    <article>
+      <Image
+        src={product.image}
+        alt={product.name}
+        width={1000}
+        height={1000}
+        sizes="(min-width: 1024px) 25vw, 50vw"
+        className="bg-sand aspect-square w-full object-cover"
+      />
+      <h3 className="mt-4 text-lg leading-snug sm:text-xl">{product.name}</h3>
+      <p className="text-muted mt-1 text-sm">{product.description}</p>
+    </article>
   );
 }

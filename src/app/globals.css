@@ -141,9 +141,10 @@ h3 {
 .splash-loading {
   position: absolute;
   width: min(9rem, 30vw);
-  animation:
-    splash-appear 0.4s ease 0.3s backwards,
-    loading-pulse 1.4s ease-in-out 0.7s infinite;
+  animation: splash-appear 0.6s ease 0.5s backwards;
+}
+.splash-playing .splash-loading {
+  animation: splash-fade-out 0.6s ease forwards;
 }
 @keyframes splash-appear {
   from {
@@ -157,7 +158,7 @@ h3 {
 /* The film has half a second left; once it is plain ivory, let the page through. */
 .splash-landing {
   pointer-events: none;
-  animation: splash-dissolve 0.4s ease 0.5s forwards;
+  animation: splash-dissolve 0.6s ease 1.2s forwards;
 }
 .splash-landing .splash-controls {
   display: none;
@@ -249,20 +250,9 @@ h3 {
   }
 }
 
-/* Route loading state: the g gently breathes. */
+/* Route loading state: the g fades in once, and only if the page is slow to arrive. */
 .loading-mark {
-  animation: loading-pulse 1.4s ease-in-out infinite;
-}
-@keyframes loading-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.94);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
+  animation: splash-appear 0.4s ease 0.3s backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -285,5 +275,368 @@ h3 {
   to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+/* About page: a cabinet that builds itself while the section scrolls past. */
+.cabinet-story {
+  background: var(--forest-deep);
+  color: var(--ivory);
+}
+.cabinet-stage {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  max-width: 80rem;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+.cabinet-steps {
+  display: grid;
+  gap: 1.5rem;
+}
+.cabinet-drawing {
+  width: 100%;
+  max-height: 60svh;
+}
+.cabinet-drawing [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: inherit;
+}
+@media (min-width: 1024px), (orientation: landscape) and (min-width: 560px) {
+  .cabinet-stage {
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    padding-inline: 2rem;
+  }
+  .cabinet-drawing {
+    max-height: 88svh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cabinet-story[data-live] {
+    height: 420svh;
+  }
+  .cabinet-story[data-live] .cabinet-stage {
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100svh - var(--header-height));
+    min-height: 0;
+  }
+  /* The steps share one place and take turns. */
+  .cabinet-story[data-live] .cabinet-steps > li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 0.35s ease,
+      translate 0.35s ease;
+  }
+  .cabinet-story[data-live] .cabinet-steps > li[data-active] {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* About page: each machine does its job once, when it comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  /* :where keeps this below the rules that name each animation. */
+  .machines[data-live]
+    :where([class^="press-"], [class^="saw-"], [class^="band-"], [class^="bore-"]) {
+    animation-duration: 3.4s;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    animation-fill-mode: both;
+    animation-play-state: paused;
+  }
+  .machines[data-live] .machine[data-run] [class] {
+    animation-play-state: running;
+  }
+  .machines[data-live] .press-plate {
+    animation-name: press-plate;
+  }
+  .machines[data-live] .press-sheet {
+    animation-name: press-sheet;
+  }
+  .machines[data-live] .saw-carriage {
+    animation-name: saw-carriage;
+  }
+  .machines[data-live] .machine .saw-blade {
+    animation-name: machine-turn;
+    animation-timing-function: linear;
+  }
+  .machines[data-live] .saw-offcut {
+    animation-name: saw-offcut;
+  }
+  .machines[data-live] .band-board {
+    animation-name: band-board;
+  }
+  .machines[data-live] .band-reel {
+    animation-name: machine-turn;
+  }
+  .machines[data-live] .bore-head {
+    animation-name: bore-head;
+  }
+  .machines[data-live] .bore-hole {
+    animation-name: bore-hole;
+  }
+}
+.saw-blade,
+.band-reel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.saw-offcut {
+  transform: translateY(12px);
+}
+.bore-hole {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+@keyframes press-plate {
+  0%,
+  35% {
+    transform: translateY(-56px);
+  }
+  70%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes press-sheet {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+  30%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes saw-carriage {
+  0%,
+  8% {
+    transform: translateX(-304px);
+  }
+  75%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes saw-offcut {
+  0%,
+  75% {
+    transform: none;
+  }
+  90%,
+  100% {
+    transform: translateY(12px);
+  }
+}
+@keyframes band-board {
+  0% {
+    transform: translateX(-190px);
+  }
+  85%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes machine-turn {
+  from {
+    transform: rotate(-720deg);
+  }
+}
+@keyframes bore-head {
+  0%,
+  15%,
+  85%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(38px);
+  }
+}
+@keyframes bore-hole {
+  0%,
+  26% {
+    transform: scaleY(0);
+  }
+  50%,
+  100% {
+    transform: none;
+  }
+}
+
+/* One page: the menu glides to each section and stops below the fixed header. */
+:root {
+  --header-height: 65px;
+}
+@media (min-width: 768px) {
+  :root {
+    --header-height: 81px;
+  }
+}
+html {
+  scroll-padding-top: var(--header-height);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hero. Upright screens: text, kitchen, colours. The kitchen's edges melt into the ground. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--forest-deep);
+  color: var(--ivory);
+}
+.hero-text {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(2.5rem, 7vw, 5rem);
+}
+.hero-text h1 {
+  max-width: 12em;
+  font-size: clamp(2.1rem, 1.2rem + 4.2vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+.hero-pictures {
+  position: relative;
+  width: min(100%, 88svh);
+  margin-inline: auto;
+  aspect-ratio: 8 / 7;
+  mask-image:
+    linear-gradient(transparent, #000 20%, #000 82%, transparent),
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+.hero-pictures img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.hero-pictures img[data-loaded] {
+  opacity: 1;
+}
+.hero-finishes {
+  position: relative;
+  margin-inline: auto;
+  padding: 0 1rem 2.5rem;
+  text-align: center;
+}
+.hero-finishes p {
+  font-size: 0.9375rem;
+}
+.hero-finishes > div {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.hero-finishes label {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  justify-items: center;
+  width: 4.5rem;
+  padding-block: 0.375rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.hero-finishes input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.hero-finishes span {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid color-mix(in oklab, var(--ivory) 55%, transparent);
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease;
+}
+.hero-finishes label:hover span {
+  outline-color: color-mix(in oklab, var(--ivory) 45%, transparent);
+}
+.hero-finishes input:checked + span {
+  outline-color: var(--ivory);
+}
+.hero-finishes input:focus-visible + span {
+  outline: 3px solid var(--sand);
+}
+/* Wide screens: the kitchen fills the hero, with the text on the empty wall at its left. */
+@media (min-width: 640px) and (min-aspect-ratio: 8/5) {
+  .hero {
+    justify-content: center;
+    /* Never so shallow that the kitchen reaches the colours below it. */
+    min-height: max(min(calc(100svh - var(--header-height)), 68rem), 40vw);
+  }
+  .hero-text {
+    max-width: 42vw;
+    padding-block: 1.5rem;
+  }
+  .hero-text h1 {
+    font-size: clamp(1.75rem, 4vw, 4.75rem);
+  }
+  .hero-pictures {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    mask-image: none;
+  }
+  .hero-pictures img {
+    object-position: right center;
+  }
+  .hero-finishes {
+    position: absolute;
+    right: 3vw;
+    bottom: clamp(0px, 1.2vw, 1.5rem);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    width: 46vw;
+    padding: 0;
+  }
+  .hero-finishes > div {
+    margin: 0;
+  }
+  .hero-finishes label {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    width: auto;
+    min-height: 2.75rem;
+    padding: 0 0.625rem;
+  }
+  .hero-finishes span {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) and (min-aspect-ratio: 8/5) {
+  .hero-finishes p {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pictures img {
+    transition: none;
   }
 }

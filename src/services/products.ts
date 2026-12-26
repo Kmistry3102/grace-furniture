@@ -5,7 +5,3 @@ import type { Product } from "@/types";
 export async function getProducts(): Promise<Product[]> {
   return products;
 }
-
-export async function getProductBySlug(slug: string): Promise<Product | null> {
-  return products.find((p) => p.slug === slug) ?? null;
-}

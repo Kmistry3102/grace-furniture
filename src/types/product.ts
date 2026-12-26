@@ -2,7 +2,6 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
-  image?: string;
 }
 
 export interface Product {
@@ -10,10 +9,6 @@ export interface Product {
   name: string;
   slug: string;
   description: string;
-  price: number;
-  currency: string;
-  images: string[];
+  image: string;
   categoryId: string;
-  inStock: boolean;
-  createdAt: string;
 }
