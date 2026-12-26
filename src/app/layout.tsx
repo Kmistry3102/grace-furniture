@@ -1,25 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Jost } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { Header, Footer } from "@/components/layout";
+import { SplashScreen } from "@/components/brand";
 import { siteConfig } from "@/config/site";
 import { PALETTE } from "@/config/palette";
 import "./globals.css";
 
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
+/** The one typeface for the whole site. `opsz` lets large headings use its display cut. */
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-});
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -35,16 +26,21 @@ export const metadata: Metadata = {
   },
 };
 
-/** Tints the mobile browser bar in Forest Green. */
-export const viewport: Viewport = { themeColor: PALETTE.forest };
+/** Light colours only (no dark mode), with the mobile browser bar tinted Forest Green. */
+export const viewport: Viewport = {
+  themeColor: PALETTE.forest,
+  colorScheme: "only light",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
+      suppressHydrationWarning
       lang="en"
-      className={`${cinzel.variable} ${cormorant.variable} ${jost.variable} h-full antialiased`}
+      className={`${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <SplashScreen />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

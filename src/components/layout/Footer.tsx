@@ -8,8 +8,7 @@ export function Footer() {
   return (
     <footer className="border-line text-muted mt-auto border-t py-10 text-sm">
       <Container className="flex items-center gap-4">
-        <Mark className="h-9 w-9 dark:hidden" />
-        <Mark tone="reverse" className="hidden h-9 w-9 dark:block" />
+        <Mark className="h-8 w-8" />
         <span>
           &copy; {FOUNDED_YEAR} {siteConfig.name}. All rights reserved.
         </span>

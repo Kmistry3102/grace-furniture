@@ -19,35 +19,14 @@ export type PaletteColor = keyof typeof PALETTE;
 
 /** Colours for each part of the logo. */
 export interface LogoPalette {
-  green: string;
-  grace: string;
-  furniture: string;
-  rule: string;
-  wood: string;
-  woodLight: string;
-  grain: string;
+  /** All the letters. */
+  letters: string;
+  /** The drawer and the wardrobe "I". */
+  accent: string;
 }
 
-/**
- * The logo uses exactly two colours: Forest Green and Walnut Brown.
- * The walnut panel is solid Walnut with its grain lines drawn in Forest Green.
- */
-const WOOD = { wood: PALETTE.walnut, woodLight: PALETTE.walnut, grain: PALETTE.forest };
-
-/** Hex logo colours, for static files and image routes where CSS variables do not resolve. */
+/** Hex logo colours, for the static files written by scripts/generate-logos.mts. */
 export const LOGO_HEX: Record<"primary" | "reverse", LogoPalette> = {
-  primary: {
-    green: PALETTE.forest,
-    grace: PALETTE.forest,
-    furniture: PALETTE.walnut,
-    rule: PALETTE.walnut,
-    ...WOOD,
-  },
-  reverse: {
-    green: PALETTE.ivory,
-    grace: PALETTE.ivory,
-    furniture: PALETTE.sand,
-    rule: PALETTE.sand,
-    ...WOOD,
-  },
+  primary: { letters: PALETTE.walnut, accent: PALETTE.forest },
+  reverse: { letters: PALETTE.ivory, accent: PALETTE.sand },
 };
