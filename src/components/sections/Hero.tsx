@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { showEstimate } from "@/config/estimate";
 import { siteConfig } from "@/config/site";
 import { HeroKitchen } from "./HeroKitchen";
 
@@ -23,10 +24,10 @@ export function Hero() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3 lg:mt-9">
             <a
-              href={ROUTES.contact}
+              href={showEstimate ? ROUTES.estimate : ROUTES.contact}
               className={`${buttonClass} bg-ivory text-forest-deep hover:bg-sand hover:border-sand`}
             >
-              Get a quote
+              {showEstimate ? "Get a quick estimate" : "Get a quote"}
             </a>
             <a
               href={ROUTES.products}
