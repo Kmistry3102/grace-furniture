@@ -1,10 +1,10 @@
 /**
  * Prices behind the "quick estimate" questions.
  *
- * THESE RATES ARE SAMPLES. Replace them with the real ones, then set `ratesConfirmed` to
- * true. Until then the questions show only while developing, never on the live site.
+ * These rates are shown to customers on the live site. Set `ratesConfirmed` to false to hide
+ * the questions there, for example while the rates are being revised.
  */
-export const ratesConfirmed = false;
+export const ratesConfirmed: boolean = true;
 
 export const showEstimate = ratesConfirmed || process.env.NODE_ENV === "development";
 
