@@ -1,37 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Grace Furniture
 
-## Getting Started
+Next.js 16 + TypeScript + Tailwind CSS v4 storefront.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script                 | Purpose                |
+| ---------------------- | ---------------------- |
+| `npm run dev`          | Start dev server       |
+| `npm run build`        | Production build       |
+| `npm run start`        | Serve production build |
+| `npm run lint`         | ESLint                 |
+| `npm run typecheck`    | TypeScript (no emit)   |
+| `npm run format`       | Prettier write         |
+| `npm run format:check` | Prettier check         |
 
-## Learn More
+## Folder structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                  App Router (page, layout, icons, share image)
+    page.tsx            The whole site: one page, one section per menu item
+  components/
+    ui/                 Shared layout pieces (Button, Container)
+    layout/             Header, Footer
+    sections/           Page sections (Hero, Products, About, ...)
+    products/           Product-specific components
+  config/               Site details, contact details, palette
+  constants/            Routes, navigation
+  data/                 Static placeholder data
+  lib/                  Utilities (cn)
+  services/             Data access layer (swap for API/DB later)
+  types/                Shared TypeScript types
+public/
+  images/, video/, logo/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Import alias: `@/*` maps to `src/*`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Branching workflow
 
-## Deploy on Vercel
+There are two long-lived branches:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Branch        | Purpose                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| `production`  | Live code. Only changes merged through pull requests land here.                                  |
+| `development` | Testing copy. Merge a feature branch in to try it before release, or reset it from `production`. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-"# grace-furniture" 
+For every change:
+
+```bash
+git checkout production
+git pull
+git checkout -b feature/short-description   # or fix/..., chore/...
+# ...make the change, commit...
+git push -u origin feature/short-description
+```
+
+Pushing the branch opens a pull request into `production` automatically
+(`.github/workflows/open-pr-to-production.yml`). Review it, then merge. Delete the branch after merging.
+
+To test a branch on `development` first:
+
+```bash
+git checkout development
+git pull
+git merge feature/short-description
+git push
+```
+
+To reset `development` to match `production` again: `git checkout development && git reset --hard origin/production && git push --force-with-lease`.
